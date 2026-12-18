@@ -1,0 +1,23 @@
+{
+  "name": "sewer-cycle-3d-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "9:16 vertical cel-shaded 3D engineering explainer: How Modern Wastewater Systems Turn Waste Back Into Energy & Soil (Three.js + Vite + edge-tts + Playwright + FFmpeg + 6-job GitHub Actions)",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "audio": "python3 scripts/generate-audio.py && python3 scripts/generate-sfx.py",
+    "render:chunk": "node scripts/render-chunk.mjs",
+    "render:local": "node scripts/render-chunk.mjs --chunk 0 --total-chunks 1 && node scripts/merge-video.mjs",
+    "merge": "node scripts/merge-video.mjs"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.2",
+    "vite": "^5.4.10"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Where Your Flush Actually Goes — Full Engineering Loop",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "en-US-AndrewNeural",
+  "voiceRate": "+4%",
+  "captionStyle": {
+    "maxWordsPerChunk": 4
+  }
+}

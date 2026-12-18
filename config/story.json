@@ -1,0 +1,146 @@
+{
+  "title": "Where Your Flush Actually Goes",
+  "defaultVoice": "en-US-AndrewNeural",
+  "shots": [
+    {
+      "id": "shot_01_street_problem",
+      "scene": "street_sewer",
+      "mode": "flooded_street",
+      "camera": "street_pan",
+      "callout": "no sewer",
+      "durationSec": 7.5,
+      "sfx": "soft_whoosh",
+      "narration": "Toss household waste straight onto the road and technically you built a drain. Until every neighbor copies you, and the entire block turns into a smelly swamp."
+    },
+    {
+      "id": "shot_02_outhouse_pit",
+      "scene": "street_sewer",
+      "mode": "outhouse",
+      "camera": "outhouse_cutaway",
+      "callout": "outhouse pit",
+      "durationSec": 6.8,
+      "sfx": "water_splash",
+      "narration": "So you dig a wooden cabin behind the yard with a deep pit beneath it. That works for a while, until the pit fills up and starts spilling over."
+    },
+    {
+      "id": "shot_03_brick_sewer",
+      "scene": "street_sewer",
+      "mode": "brick_channel",
+      "camera": "trench_follow",
+      "callout": "the sewer",
+      "durationSec": 7.8,
+      "sfx": "water_rush",
+      "narration": "So you carve a channel down the street, cover it with brick arches, and link every home so runoff flows downhill into the river. That is the sewer."
+    },
+    {
+      "id": "shot_04_river_contamination",
+      "scene": "street_sewer",
+      "mode": "river_polluted",
+      "camera": "river_pullback",
+      "callout": "polluted intake",
+      "durationSec": 6.8,
+      "sfx": "warning_thud",
+      "narration": "Only one problem: the whole city pulls its drinking water from that same river. Disease spreads fast, and thousands get sick."
+    },
+    {
+      "id": "shot_05_sloped_pipe",
+      "scene": "pump_station",
+      "mode": "sloped_pipe",
+      "camera": "pipe_slide",
+      "callout": "gravity slope",
+      "durationSec": 6.8,
+      "sfx": "soft_whoosh",
+      "narration": "So engineers lay massive interceptor pipes along the bank on a gentle downhill tilt, letting gravity push wastewater miles downstream."
+    },
+    {
+      "id": "shot_06_pumping_station",
+      "scene": "pump_station",
+      "mode": "pumps",
+      "camera": "pump_push",
+      "callout": "pumping station",
+      "durationSec": 7.2,
+      "sfx": "pump_hum",
+      "narration": "When a sloped pipe sinks too deep underground, giant electric pumps lift the flow back near the surface so gravity can take over again. That is the pumping station."
+    },
+    {
+      "id": "shot_07_bar_screen",
+      "scene": "treatment_plant",
+      "mode": "bar_screen",
+      "camera": "screen_closeup",
+      "callout": "bar screen",
+      "durationSec": 7.4,
+      "sfx": "metal_clank",
+      "narration": "Still, dumping raw waste downstream only punishes the next town. So first it enters a plant where angled steel bars snag wipes, rags, and plastic. That is the bar screen."
+    },
+    {
+      "id": "shot_08_settling_tanks",
+      "scene": "treatment_plant",
+      "mode": "settling",
+      "camera": "settling_cutaway",
+      "callout": "settling tanks",
+      "durationSec": 7.4,
+      "sfx": "bubble_pop",
+      "narration": "Next it slows down inside wide calm basins. Heavy grit and solids sink to the floor while yellow oils and grease float to the top. Those are the settling tanks."
+    },
+    {
+      "id": "shot_09_aeration_bacteria",
+      "scene": "treatment_plant",
+      "mode": "aeration",
+      "camera": "bacteria_macro",
+      "callout": "aeration tank",
+      "durationSec": 7.8,
+      "sfx": "bubble_pop",
+      "narration": "Then air blowers blast oxygen bubbles through the liquid, waking up friendly bacteria that literally eat the dissolved waste still drifting around."
+    },
+    {
+      "id": "shot_10_clean_river_return",
+      "scene": "treatment_plant",
+      "mode": "clean_outflow",
+      "camera": "outflow_glide",
+      "callout": "treatment plant",
+      "durationSec": 7.0,
+      "sfx": "positive_chime",
+      "narration": "Finally, UV light or chlorine knocks out the remaining germs, and sparkling clean water pours safely back into the river. That is the treatment plant."
+    },
+    {
+      "id": "shot_11_digester_methane",
+      "scene": "digester_biogas",
+      "mode": "digester",
+      "camera": "digester_cutaway",
+      "callout": "the digester",
+      "durationSec": 8.4,
+      "sfx": "bubble_pop",
+      "narration": "Wait, the heavy sludge at the bottom is still piling up and stinking. So plants pump it into sealed egg-shaped tanks where air-free bacteria chew it down and release methane gas. That is the digester."
+    },
+    {
+      "id": "shot_12_biogas_generator",
+      "scene": "digester_biogas",
+      "mode": "generator",
+      "camera": "generator_pan",
+      "callout": "biogas generator",
+      "durationSec": 7.4,
+      "sfx": "pump_hum",
+      "narration": "Methane is flammable and dangerous to vent into the sky. So the plant pipes it into engines to burn for electricity, helping power the whole facility. That is the biogas generator."
+    },
+    {
+      "id": "shot_13_belt_press_farm",
+      "scene": "farm_loop",
+      "mode": "belt_press",
+      "camera": "rollers_pan",
+      "callout": "biosolids cake",
+      "durationSec": 7.2,
+      "sfx": "metal_clank",
+      "narration": "What remains still needs a home, so heavy rolling presses squeeze out the water and turn it into nutrient-packed cakes spread across farm fields as fertilizer."
+    },
+    {
+      "id": "shot_14_wheat_to_plate",
+      "scene": "farm_loop",
+      "mode": "harvest_table",
+      "camera": "loop_pullback",
+      "callout": "full circle",
+      "durationSec": 8.2,
+      "sfx": "positive_chime",
+      "narration": "Crops soak up those nutrients, golden wheat turns into bread on your dinner table, and eventually you are right back in the bathroom. Every flush comes full circle."
+    }
+  ]
+}

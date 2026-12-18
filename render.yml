@@ -1,0 +1,98 @@
+name: Render 9x16 Cel-Shaded Wastewater Explainer
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Edge-TTS narrator voice"
+        required: false
+        default: "en-US-AndrewNeural"
+      width:
+        description: "Output video width"
+        required: false
+        default: "1080"
+      height:
+        description: "Output video height"
+        required: false
+        default: "1920"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install system FFmpeg and Python TTS dependencies
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install edge-tts numpy
+      - name: Generate narration audio, word timings, and Foley SFX
+        env:
+          TTS_VOICE: ${{ inputs.voice || 'en-US-AndrewNeural' }}
+        run: python3 scripts/generate-audio.py && python3 scripts/generate-sfx.py
+      - name: Upload generated audio and timing manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-and-timings
+          path: |
+            audio/
+            config/timings.json
+
+  render-chunks:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download audio and timing manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-and-timings
+      - name: Install FFmpeg, Node dependencies, and Playwright Chromium
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg && npm install && npx playwright install chromium --with-deps
+      - name: Verify Vite production bundle
+        run: npm run build
+      - name: Render assigned frame chunk
+        env:
+          RENDER_WIDTH: ${{ inputs.width || '1080' }}
+          RENDER_HEIGHT: ${{ inputs.height || '1920' }}
+        run: node scripts/render-chunk.mjs --chunk ${{ matrix.chunk }} --total-chunks 6
+      - name: Upload rendered video chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-chunk-${{ matrix.chunk }}
+          path: chunks/chunk_${{ matrix.chunk }}.mp4
+
+  assemble:
+    needs: render-chunks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Download audio and timing manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-and-timings
+      - name: Download all rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video-chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Merge chunks with narration, SFX, and ambient underscore
+        run: npm run merge
+      - name: Upload final 1080p MP4 deliverable
+        uses: actions/upload-artifact@v4
+        with:
+          name: sewer-cycle-final-1080p
+          path: out/final_video.mp4
